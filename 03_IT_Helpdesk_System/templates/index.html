@@ -1,0 +1,143 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Helpdesk</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px Arial, sans-serif; background: #f1f5f9; color: #172033; }
+header { background: #10243e; color: white; padding: 24px; }
+header h1 { margin: 0; font-size: 24px; }
+main { max-width: 1200px; margin: auto; padding: 24px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 16px; }
+.card, section { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 8px #10243e12; }
+.card h2 { font-size: 32px; margin: 10px 0 0; }
+section { margin-top: 24px; }
+label { display: block; font-weight: bold; margin-top: 12px; }
+input,textarea,select { width: 100%; padding: 12px; margin-top: 6px; border: 1px solid #ccd5df; border-radius: 6px; font: inherit; }
+button { margin-top: 16px; padding: 12px 20px; border: 0; border-radius: 6px; background: #1463df; color: white; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; }
+th,td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+th { background: #10243e; color: white; }
+.table-wrap { overflow-x: auto; }
+@media(max-width:600px) { main { padding: 12px; } }
+</style>
+</head>
+<body>
+<header>
+    <h1>IT Helpdesk Management</h1>
+</header>
+<main>
+    <div class="stats">
+        <div class="card">Total Tickets<h2>{{ stats.total }}</h2></div>
+        <div class="card">Open<h2>{{ stats.open }}</h2></div>
+        <div class="card">In Progress<h2>{{ stats.progress }}</h2></div>
+        <div class="card">Resolved<h2>{{ stats.resolved }}</h2></div>
+    </div>
+
+    <section>
+        <h2>Create Ticket</h2>
+        <form method="post" action="{{ url_for('create_ticket') }}">
+            <input type="hidden" name="csrf" value="{{ session.csrf }}">
+
+            <label for="requester">Requester</label>
+            <input id="requester" name="requester" maxlength="100" required>
+
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" maxlength="150" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" maxlength="2000" required></textarea>
+
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+            </select>
+
+            <button>Create Ticket</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Ticket List</h2>
+
+<a id="exportTickets" href="{{ url_for('export_tickets') }}"
+style="display:inline-block;background:#15803d;color:white;padding:12px 20px;border-radius:6px;text-decoration:none;margin-bottom:20px;">
+Export CSV
+</a>
+
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+<input id="ticketSearch" aria-label="Search tickets" type="search"
+placeholder="Search tickets..." style="flex:1;min-width:180px;">
+
+<select id="statusFilter" aria-label="Filter by status" style="width:auto;">
+<option value="">All Status</option>
+<option>Open</option>
+<option>In Progress</option>
+<option>Resolved</option>
+</select>
+
+<select id="priorityFilter" aria-label="Filter by priority" style="width:auto;">
+<option value="">All Priorities</option>
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Critical</option>
+</select>
+</div>
+
+<p id="filterResult" aria-live="polite"></p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Requester</th><th>Subject</th><th>Priority</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                {% for t in tickets %}
+                    <tr><td>{{ t.id }}</td><td>{{ t.requester }}</td><td>{{ t.subject }}</td><td>{{ t.priority }}</td><td>{{ t.status }}</td><td><a href="{{ url_for('edit_ticket', ticket_id=t.id) }}">Edit</a></td></tr>
+                {% else %}
+                    <tr><td colspan="6">No tickets yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script>
+function filterTickets() {
+    const search = document.getElementById("ticketSearch").value.toLowerCase().trim();
+    const status = document.getElementById("statusFilter").value;
+    const priority = document.getElementById("priorityFilter").value;
+    let count = 0;
+
+    document.querySelectorAll(".table-wrap tbody tr").forEach(row => {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 5) return;
+
+        const match = row.textContent.toLowerCase().includes(search)
+            && (!status || cells[4].textContent.trim() === status)
+            && (!priority || cells[3].textContent.trim() === priority);
+
+        row.style.display = match ? "" : "none";
+        if (match) count++;
+    });
+
+    document.getElementById("filterResult").textContent =
+        count + " ticket(s) found";
+}
+
+document.getElementById("ticketSearch").addEventListener("input", filterTickets);
+document.getElementById("statusFilter").addEventListener("change", filterTickets);
+document.getElementById("priorityFilter").addEventListener("change", filterTickets);
+
+filterTickets();
+</script>
+</body>
+</html>
+
+
+

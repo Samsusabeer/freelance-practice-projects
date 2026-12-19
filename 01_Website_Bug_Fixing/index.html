@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaTech Solutions</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
+header {
+    background: #10243e;
+    color: white;
+    padding: 20px;
+}
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 24px;
+}
+nav {
+    display: flex;
+    gap: 25px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+}
+.menu-btn {
+    display: none;
+}
+.hero {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccd5df;
+    border-radius: 6px;
+}
+button {
+    background: #1463df;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+@media (max-width: 600px) {
+    .menu-btn {
+        display: block;
+    }
+    nav {
+        display: none;
+    }
+    nav.open {
+        display: flex;
+        flex-direction: column;
+        padding-top: 16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>NovaTech Solutions</h2>
+    <button class="menu-btn" id="menuBtn">Menu</button>
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#home">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="hero" id="home">
+        <h1>Professional IT Solutions</h1>
+        <p>Website development, software solutions
+        and technical support.</p>
+    </section>
+
+    <form id="contactForm">
+        <h2 id="contact">Contact Us</h2>
+        <input id="name" type="text" placeholder="Your name" required>
+        <input id="email" type="email" placeholder="Your email" required>
+        <textarea id="message" placeholder="Your message" required></textarea>
+        <button type="submit">Send Message</button>
+        <p id="result"></p>
+    </form>
+</main>
+
+<script>
+document.getElementById("menuBtn").addEventListener("click", function () {
+    document.getElementById("navigation")
+        .classList.toggle("open");
+});
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.getElementById("result").textContent =
+        "Message submitted successfully!";
+});
+</script>
+
+</body>
+</html>

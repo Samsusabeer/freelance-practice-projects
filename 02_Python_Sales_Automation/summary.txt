@@ -1,0 +1,11 @@
+SALES AUTOMATION REPORT
+-----------------------
+Valid records: 4
+Duplicate records: 1
+Invalid records: 2
+Total sales: QAR 445.50
+
+REGIONAL SUMMARY
+Al Khor: QAR 75.00
+Al Wakrah: QAR 50.00
+Doha: QAR 320.50

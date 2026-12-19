@@ -1,0 +1,4 @@
+TransactionID,Region,Amount,Reason
+T001,Doha,120.50,Duplicate ID
+T005,,35.00,Invalid data
+T006,Doha,invalid,Invalid data
