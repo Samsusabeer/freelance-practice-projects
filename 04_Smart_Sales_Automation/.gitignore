@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+*.exe
+*.dll
+build/
+dist/
+release/
+backups/
+reports/
+gui_test_data_*/
+.vscode/
+.idea/
