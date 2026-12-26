@@ -1,0 +1,390 @@
+<Window xmlns:controls="clr-namespace:SIMS.Desktop.Controls" x:Class="SIMS.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SIMS - Smart Inventory Management"
+        Width="1280" Height="800"
+        MinWidth="1000" MinHeight="650"
+        WindowStartupLocation="CenterScreen"
+        Background="#F1F5F9"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True">
+
+    <Window.Resources>
+
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="43"/>
+            <Setter Property="Margin" Value="10,2"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="NavBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="NavBorder"
+                                        Property="Background"
+                                        Value="#243B59"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.65"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PanelCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="7"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="CardLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+        </Style>
+
+        <Style x:Key="CardValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="36"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,12,0,4"/>
+        </Style>
+
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0" Background="#0F2038">
+            <DockPanel LastChildFill="True">
+
+                <StackPanel DockPanel.Dock="Top"
+                            Margin="24,26,16,24">
+                    <TextBlock Text="SIMS"
+                               FontSize="34"
+                               FontWeight="Bold"
+                               Foreground="White"/>
+                    <TextBlock Text="SMART INVENTORY"
+                               FontSize="11"
+                               Foreground="#94A3B8"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom"
+                            Margin="24,15,15,22">
+                    <TextBlock Text="SIMS Development"
+                               Foreground="#CBD5E1"
+                               FontSize="12"/>
+                    <TextBlock Text="Live Dashboard"
+                               Foreground="#94A3B8"
+                               FontSize="11"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+
+                        <TextBlock Text="WORKSPACE"
+                                   Foreground="#94A3B8"
+                                   FontSize="10"
+                                   Margin="25,0,0,10"/>
+
+                        <Button x:Name="DashboardNavButton"
+                                Content="Dashboard"
+                                Style="{StaticResource NavButton}"
+                                Background="#2563EB"
+                                Foreground="White"
+                                Click="ShowDashboard_Click"/>
+
+                        <Button x:Name="ProductsNavButton"
+                                Content="Products"
+                                Style="{StaticResource NavButton}"
+                                Click="ShowProducts_Click"/>
+
+                        <Button x:Name="CategoriesNavButton"
+                                Content="Categories"
+                                Style="{StaticResource NavButton}"
+                                Click="ShowCategories_Click"/>
+
+                        <Button x:Name="SuppliersNavButton"
+                                Content="Suppliers"
+                                Style="{StaticResource NavButton}"
+                                Click="ShowSuppliers_Click"/>
+
+                        <Button x:Name="PurchasesNavButton" Content="Purchases" Style="{StaticResource NavButton}" Click="ShowPurchases_Click"/>
+
+                        <Button x:Name="SalesNavButton" Content="Sales" Style="{StaticResource NavButton}" Click="ShowSales_Click"/>
+
+                        <Button x:Name="MovementsNavButton" Content="Stock Movements" Style="{StaticResource NavButton}" Click="ShowMovements_Click"/>
+
+                        <Button x:Name="AlertsNavButton" Content="Low-Stock Alerts" Style="{StaticResource NavButton}" Click="ShowAlerts_Click"/>
+
+                        <Button x:Name="ReportsNavButton" Content="Reports" Style="{StaticResource NavButton}" Click="ShowReports_Click"/>
+
+                        <Button x:Name="SettingsNavButton" Content="Settings" Style="{StaticResource NavButton}" Click="ShowSettings_Click"/>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- MAIN WORKSPACE -->
+        <Grid x:Name="DashboardWorkspace" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="76"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="32"/>
+            </Grid.RowDefinitions>
+
+            <!-- HEADER -->
+            <Border Background="White"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="0,0,0,1">
+
+                <Grid Margin="26,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Inventory Dashboard"
+                                   FontSize="23"
+                                   FontWeight="SemiBold"
+                                   Foreground="#0F172A"/>
+
+                        <TextBlock Text="Smart Inventory Management System"
+                                   Foreground="#64748B"
+                                   FontSize="12"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel HorizontalAlignment="Right"
+            VerticalAlignment="Center">
+    <TextBlock x:Name="DateText"
+               HorizontalAlignment="Right"
+               Foreground="#64748B"
+               FontSize="12"/>
+
+    <StackPanel Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                Margin="0,5,0,0">
+
+        <TextBlock Text="{Binding LastUpdated}"
+                   VerticalAlignment="Center"
+                   Foreground="#64748B"
+                   FontSize="10"
+                   Margin="0,0,10,0"/>
+
+        <Button Content="Refresh"
+                Click="Refresh_Click"
+                Background="#2563EB"
+                Foreground="White"
+                BorderThickness="0"
+                Padding="12,4"
+                Cursor="Hand"/>
+    </StackPanel>
+</StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- DASHBOARD CONTENT -->
+            <ScrollViewer Grid.Row="1"
+                          VerticalScrollBarVisibility="Auto">
+
+                <StackPanel Margin="19,20">
+
+                    <TextBlock Text="Business Overview"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#1E293B"
+                               Margin="7,0,0,4"/>
+
+                    <TextBlock Text="Monitor inventory and business activity"
+                               Foreground="#64748B"
+                               Margin="7,0,0,14"/>
+
+                    <!-- SUMMARY CARDS -->
+                    <UniformGrid Columns="4">
+
+                        <Border Style="{StaticResource PanelCard}">
+                            <StackPanel>
+                                <TextBlock Text="Total Products"
+                                           Style="{StaticResource CardLabel}"/>
+                                <TextBlock x:Name="ProductsValue"
+                                           Text="{Binding Products}"
+                                           Foreground="#2563EB"
+                                           Style="{StaticResource CardValue}"/>
+                                <TextBlock Text="Active products"
+                                           Foreground="#94A3B8"
+                                           FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelCard}">
+                            <StackPanel>
+                                <TextBlock Text="Stock Units"
+                                           Style="{StaticResource CardLabel}"/>
+                                <TextBlock x:Name="StockValue"
+                                           Text="{Binding Stock}"
+                                           Foreground="#0D9488"
+                                           Style="{StaticResource CardValue}"/>
+                                <TextBlock Text="Available inventory"
+                                           Foreground="#94A3B8"
+                                           FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelCard}">
+                            <StackPanel>
+                                <TextBlock Text="Low Stock"
+                                           Style="{StaticResource CardLabel}"/>
+                                <TextBlock x:Name="LowStockValue"
+                                           Text="{Binding LowStock}"
+                                           Foreground="#D97706"
+                                           Style="{StaticResource CardValue}"/>
+                                <TextBlock Text="Requires attention"
+                                           Foreground="#94A3B8"
+                                           FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelCard}">
+                            <StackPanel>
+                                <TextBlock Text="Suppliers"
+                                           Style="{StaticResource CardLabel}"/>
+                                <TextBlock x:Name="SuppliersValue"
+                                           Text="{Binding Suppliers}"
+                                           Foreground="#7C3AED"
+                                           Style="{StaticResource CardValue}"/>
+                                <TextBlock Text="Active suppliers"
+                                           Foreground="#94A3B8"
+                                           FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+
+                    </UniformGrid>
+
+                    <!-- CHART PANELS -->
+                    <Grid Margin="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Style="{StaticResource PanelCard}"
+                                Height="240">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top"
+                                           Text="Monthly Stock Movements"
+                                           Style="{StaticResource SectionTitle}"/>
+
+                                <Grid Margin="0,20,0,0">
+                                    <controls:MonthlyStockChart
+    x:Name="MonthlyChart"
+    HorizontalAlignment="Stretch"
+    VerticalAlignment="Stretch"
+    MinHeight="150"/>
+                                </Grid>
+                            </DockPanel>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                Style="{StaticResource PanelCard}"
+                                Height="240">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Top"
+                                           Text="Stock by Category"
+                                           Style="{StaticResource SectionTitle}"/>
+
+                                <controls:CategoryStockChart
+                                    x:Name="CategoryChart"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    MinHeight="150"/>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- RECENT TRANSACTIONS -->
+                    <Border Style="{StaticResource PanelCard}"
+                            MinHeight="170">
+                        <StackPanel>
+                            <TextBlock Text="Recent Transactions"
+                                       Style="{StaticResource SectionTitle}"/>
+
+                            <controls:RecentTransactionsTable
+                                x:Name="TransactionsTable"
+                                HorizontalAlignment="Stretch"
+                                Margin="0,7,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- STATUS BAR -->
+            <Border Grid.Row="2"
+                    Background="White"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="0,1,0,0">
+                <TextBlock Text="{Binding Status}"
+                           VerticalAlignment="Center"
+                           Margin="20,0"
+                           Foreground="#64748B"
+                           FontSize="11"/>
+            </Border>
+        </Grid>
+
+        <!-- CATEGORY WORKSPACE -->
+        <ContentControl
+            x:Name="CategoryWorkspace"
+            Grid.Column="1"
+            HorizontalContentAlignment="Stretch"
+            VerticalContentAlignment="Stretch"
+            Visibility="Collapsed"/>
+
+        <!-- PRODUCT WORKSPACE -->
+        <ContentControl
+            x:Name="ProductWorkspace"
+            Grid.Column="1"
+            HorizontalContentAlignment="Stretch"
+            VerticalContentAlignment="Stretch"
+            Visibility="Collapsed"/>
+
+
+        <!-- SUPPLIER WORKSPACE -->
+        <ContentControl
+            x:Name="SupplierWorkspace"
+            Grid.Column="1"
+            HorizontalContentAlignment="Stretch"
+            VerticalContentAlignment="Stretch"
+            Visibility="Collapsed"/>
+
+        <ContentControl x:Name="OperationsWorkspace"
+                        Grid.Column="1" HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" Visibility="Collapsed"/>
+    </Grid>
+</Window>

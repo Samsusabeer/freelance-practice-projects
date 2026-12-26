@@ -1,0 +1,39 @@
+﻿# Build outputs
+**/bin/
+**/obj/
+.vs/
+TestResults/
+*.user
+*.suo
+
+# Development settings
+.vscode/
+.idea/
+.env
+.env.*
+appsettings.Local.json
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Backups and releases
+/backups/
+/release/
+
+# Temporary files
+*.log
+*.tmp
+
+# Security
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Windows metadata
+Thumbs.db
+Desktop.ini

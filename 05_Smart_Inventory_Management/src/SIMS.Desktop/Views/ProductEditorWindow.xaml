@@ -1,0 +1,298 @@
+<Window x:Class="SIMS.Desktop.Views.ProductEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Product Editor"
+        Width="680"
+        SizeToContent="Height"
+        MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="#FFFFFF"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="9,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+        </Style>
+
+        <Style x:Key="DialogButton" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="MinWidth" Value="110"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Background" Value="#E2E8F0"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}"
+                                CornerRadius="6">
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Surface"
+                                        Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface"
+                                        Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Surface"
+                                        Property="BorderBrush" Value="#60A5FA"/>
+                                <Setter TargetName="Surface"
+                                        Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+        <StackPanel Margin="26">
+
+            <TextBlock x:Name="HeadingText"
+                       Text="Add Product"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       Foreground="#0F172A"/>
+
+            <TextBlock x:Name="InstructionText"
+                       Text="Enter product information and inventory settings."
+                       Foreground="#64748B"
+                       TextWrapping="Wrap"
+                       Margin="0,6,0,20"/>
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0"
+                            Grid.Column="0"
+                            Margin="0,0,8,16">
+
+                    <TextBlock Text="SKU *"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <TextBox x:Name="SkuBox"
+                             MaxLength="50"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Row="0"
+                            Grid.Column="1"
+                            Margin="8,0,0,16">
+
+                    <TextBlock Text="Product Name *"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <TextBox x:Name="NameBox"
+                             MaxLength="150"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Row="1"
+                            Grid.Column="0"
+                            Margin="0,0,8,16">
+
+                    <TextBlock Text="Category *"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <ComboBox x:Name="CategoryBox"
+                              DisplayMemberPath="Label"
+                              SelectedValuePath="Id"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="8,0,0,16">
+
+                    <TextBlock Text="Unit *"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <ComboBox x:Name="UnitBox"
+                              IsEditable="True"
+                              IsTextSearchEnabled="False">
+                        <ComboBoxItem Content="PCS"/>
+                        <ComboBoxItem Content="BOX"/>
+                        <ComboBoxItem Content="PACK"/>
+                        <ComboBoxItem Content="SET"/>
+                        <ComboBoxItem Content="KG"/>
+                        <ComboBoxItem Content="LTR"/>
+                        <ComboBoxItem Content="MTR"/>
+                    </ComboBox>
+
+                </StackPanel>
+
+            </Grid>
+
+            <Border Height="1"
+                    Background="#E2E8F0"
+                    Margin="0,0,0,16"/>
+
+            <TextBlock Text="Pricing and Inventory"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="#0F172A"
+                       Margin="0,0,0,14"/>
+
+            <Grid>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0"
+                            Grid.Column="0"
+                            Margin="0,0,8,16">
+
+                    <TextBlock Text="Cost Price (minor units)"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <TextBox x:Name="CostPriceBox"
+                             MaxLength="19"
+                             Text="0"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Row="0"
+                            Grid.Column="1"
+                            Margin="8,0,0,16">
+
+                    <TextBlock Text="Selling Price (minor units)"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <TextBox x:Name="SellingPriceBox"
+                             MaxLength="19"
+                             Text="0"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Row="1"
+                            Grid.Column="0"
+                            Margin="0,0,8,0">
+
+                    <TextBlock Text="Reorder Level"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <TextBox x:Name="ReorderLevelBox"
+                             MaxLength="19"
+                             Text="0"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="8,0,0,0">
+
+                    <TextBlock Text="Available Stock"
+                               Style="{StaticResource FieldLabel}"/>
+
+                    <TextBox x:Name="StockBox"
+                             Text="0"
+                             IsReadOnly="True"
+                             IsTabStop="False"
+                             Background="#F1F5F9"/>
+
+                </StackPanel>
+
+            </Grid>
+
+            <TextBlock Text="Prices use whole minor units. Stock quantities are whole units and are calculated from stock movements."
+                       Foreground="#64748B"
+                       FontSize="12"
+                       TextWrapping="Wrap"
+                       Margin="0,12,0,0"/>
+
+            <Border x:Name="ErrorPanel"
+                    Background="#FEF2F2"
+                    BorderBrush="#FECACA"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="12"
+                    Margin="0,16,0,0"
+                    Visibility="Collapsed">
+
+                <TextBlock x:Name="ErrorText"
+                           Foreground="#B91C1C"
+                           TextWrapping="Wrap"/>
+
+            </Border>
+
+            <Border Height="1"
+                    Background="#E2E8F0"
+                    Margin="0,20,0,16"/>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+
+                <Button x:Name="CancelButton"
+                        Content="Cancel"
+                        IsCancel="True"
+                        Margin="0,0,10,0"
+                        Style="{StaticResource DialogButton}"/>
+
+                <Button x:Name="SaveButton"
+                        Content="Save Product"
+                        Background="#2563EB"
+                        Foreground="White"
+                        IsDefault="True"
+                        Click="Save_Click"
+                        Style="{StaticResource DialogButton}"/>
+
+            </StackPanel>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
+</Window>
